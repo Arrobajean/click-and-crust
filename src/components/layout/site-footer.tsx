@@ -11,7 +11,11 @@ export function SiteFooter() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="grid content-start gap-3">
           <p className="font-display text-2xl font-semibold tracking-tight">{SITE.name}</p>
-          <p className="max-w-[40ch] text-muted">Proyecto de demostración: los pedidos no se preparan ni se cobran.</p>
+          <p className="max-w-[40ch] text-muted">Web de ejemplo: los pedidos no se preparan ni se cobran.</p>
+          <p className="text-muted">
+          Web hecha por{" "}
+          <a href="https://www.404studios.es" className="font-semibold underline underline-offset-4">404studios</a>
+        </p>
         </div>
 
         <div className="grid content-start gap-3">

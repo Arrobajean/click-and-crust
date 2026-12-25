@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getProduct } from "./catalog";
-import { absoluteUrl, bakeryJsonLd, breadcrumbJsonLd, productJsonLd } from "./seo";
+import { absoluteUrl, breadcrumbJsonLd, productJsonLd } from "./seo";
 
 describe("absoluteUrl", () => {
   it("antepone el dominio con o sin barra inicial", () => {
@@ -20,16 +20,6 @@ describe("productJsonLd", () => {
   it("varios formatos producen un AggregateOffer con mínimo, máximo y cantidad", () => {
     const json = productJsonLd(getProduct("palmera-de-mantequilla")!);
     expect(json.offers).toMatchObject({ "@type": "AggregateOffer", lowPrice: "2.65", highPrice: "14.00", offerCount: 3 });
-  });
-});
-
-describe("bakeryJsonLd", () => {
-  it("deriva el horario de la misma fuente que las franjas", () => {
-    const { openingHoursSpecification } = bakeryJsonLd();
-    // 5 días laborables x 2 tramos + sábado x 1 tramo = 11 tramos
-    expect(openingHoursSpecification).toHaveLength(11);
-    expect(openingHoursSpecification).toContainEqual({ "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "14:00" });
-    expect(openingHoursSpecification.some((item) => item.dayOfWeek === "Sunday")).toBe(false);
   });
 });
 

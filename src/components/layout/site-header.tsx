@@ -7,7 +7,7 @@ import { ThemeToggle } from "./theme-toggle";
 // "Filosofía" se oculta en pantallas muy estrechas para que quepa la marca; sigue en el pie.
 const NAV = [
   { label: "Carta", href: ROUTES.menu, className: "" },
-  { label: "Filosofía", href: ROUTES.philosophy, className: "hidden sm:inline-flex" },
+  { label: "Filosofía", href: ROUTES.philosophy, className: "max-sm:hidden" },
 ] as const;
 
 const LINK = "inline-flex min-h-11 items-center rounded-full px-4 text-[15px] transition-colors hover:bg-surface-2";

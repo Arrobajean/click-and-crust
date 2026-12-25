@@ -27,7 +27,7 @@ export function ProductTile({ product, sizes, priority = false, heading: Heading
           className="object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </div>
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <Heading className="font-display text-lg leading-tight">{product.name}</Heading>
         <Price cents={fromPriceCents(product)} from={hasSeveralFormats(product)} className="shrink-0 text-[15px]" />
       </div>
